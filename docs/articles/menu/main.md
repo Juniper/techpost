@@ -21,6 +21,17 @@ hide:
 
   <div class="card-grid">
 
+    <a class="card" href="../../monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/article" data-date="2026-12-04" data-category="Routing Director (ex-Paragon)">
+      <img src="../../monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/images/logo.png" class="card-icon" alt="Monitoring L3VPN SLAs with RPM TWAMP on Junos and EVO Using Routing Director">
+      <div class="card-text">
+        <div class="card-category">Routing Director (ex-Paragon)</div>
+        <div class="card-title">Monitoring L3VPN SLAs with RPM TWAMP on Junos and EVO Using Routing Director</div>
+        <div class="card-description">Provisioning an L3VPN proves that the configuration was accepted. It does not prove that the traffic inside the VPN meets its service level agreement (SLA). Latency, jitter and loss have to be measured continuously, inside each VPN&#x27;s own VRF, to know whether the service is healthy.</div>
+        <div class="card-subtitle">By Abhishek S Bagalad</div>
+      </div>
+    </a>
+
+
                     <a class="card" href="../../introducing-the-ptx10002-36cd/article" data-date="2026-11-24" data-category="Platforms / Line Cards Deepdive">
       <img src="../../introducing-the-ptx10002-36cd/images/logo.png" class="card-icon" alt="Introducing the PTX10002-36CD">
       <div class="card-text">

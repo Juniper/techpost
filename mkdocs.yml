@@ -286,6 +286,7 @@ nav:
     - vSRX on mini-PC with Linux/KVM: articles/vsrx-on-mini-pc-with-linux-kvm/article.md
   - Routing Director (ex-Paragon):
     - Service Orchestration with Paragon Automation: articles/service-orchestration-with-paragon-automation/article.md
+    - Monitoring L3VPN SLAs with RPM TWAMP on Junos and EVO Using Routing Director: articles/monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/article.md
   - AI for Networking for AI:
     - ML Post from Linkedin: articles/large-language-models-the-hardware-connection/article.md
     - GPU Fabrics for GenAI Workloads: articles/gpu-fabrics-for-genai-workloads/article.md
