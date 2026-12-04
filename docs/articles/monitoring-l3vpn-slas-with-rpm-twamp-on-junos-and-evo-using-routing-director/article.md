@@ -16,23 +16,23 @@ The same RD form drives Junos (MX) and Junos EVO (ACX), but the two operating sy
 - read the configuration that RD pushes to each platform;
 - prove that a monitor can detect a fault, not only that it reports healthy.
 
-## 1. Background
+## Background
 
-### 1.1 RPM TWAMP
+### RPM TWAMP
 
 The Two-Way Active Measurement Protocol (TWAMP, RFC 5357) exchanges timestamped probes between a **sender** and a **reflector**. The sender computes round-trip time, jitter and loss from what comes back.
 
 This article uses **TWAMP Light**, which skips the control-session negotiation and uses only a test session port. RPM is the native on-router measurement capability of Junos. An RD **RPM TWAMP** task configures the sender on the device over NETCONF and then collects the results.
 
-### 1.2 Where the probe goes
+### Where the probe goes
 
 Each monitor pairs one sender with one reflector inside a VRF. The sender's **Routing instance** puts the probe into that VRF, so the probe follows the same forwarding path as the service's own traffic. The senders are the ACX routers in the access and aggregation tiers. The reflector is normally the MX304 service-edge gateway.
 
-## 2. Monitor design
+## Monitor design
 
 The design is one RPM TWAMP monitor per site pair, each bound to a single L3VPN through its Routing instance. This way the result describes that VPN, not the underlay in general. Table 1 lists the three services and their monitors.
 
-*Table 1. Services, senders, reflectors and number of monitors.*
+Table: Services, senders, reflectors and number of monitors
 
 | Service | Senders | Reflector | Monitors |
 | --- | --- | --- | --- |
@@ -44,13 +44,13 @@ Figure 1 shows the reference topology. The green paths are the L3VPN services ov
 
 ![Reference topology. The green paths are the L3VPN services over BGP-LU that the TWAMP monitors measure.](images/reference-topology-the-green-paths-are-the-l3vpn-services-ov-3713db.png)
 
-## 3. Configuring the monitors in Routing Director
+## Configuring the monitors in Routing Director
 
-### 3.1 Task parameters
+### Task parameters
 
 Create a Monitor, add an **RPM TWAMP** task and fill in the form. All seven monitors use the same values except the sender, the reflector and the Routing instance. Table 2 lists each field with the value used and the reason for it.
 
-*Table 2. RPM TWAMP task parameters and the reason for each value.*
+Table: RPM TWAMP task parameters and the reason for each value
 
 | Field | Value | Why |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Create a Monitor, add an **RPM TWAMP** task and fill in the form. All seven moni
 
 Only the sender, the reflector and the Routing instance change from one monitor to the next. Keeping the timing values the same on every monitor means the results of different site pairs can be compared directly.
 
-### 3.2 Linking a monitor to its service instance
+### Linking a monitor to its service instance
 
 The Routing instance scopes the measurement to the VPN. To also associate the monitor with the service instance in RD, tag it manually:
 
@@ -75,13 +75,13 @@ The Routing instance scopes the measurement to the VPN. To also associate the mo
 
 Repeat this for every monitor. The Tags column in the Monitors list then shows which monitors are linked.
 
-## 4. Junos versus Junos EVO
+## Junos versus Junos EVO
 
 RD uses one RPM TWAMP plugin for both operating systems, so the form is the same, but the platforms do not accept every input. This matters in two places: the reflector and the sender.
 
-**About the examples in this section.** The Junos EVO examples (ACX) come from the reference network in Figure 1. In that network the MX304 service-edge gateway acts only as a reflector, so there is no MX sender to show. The Junos sender examples (Figure 2, Figure 3 and the Junos listing in section 4.5) were therefore captured in a separate lab, and that lab is not part of Figure 1. Its VRF, `SC3-VRF`, runs on six devices. At one end are the two WAN edge routers, an MX304 and an MX10004. At the other end are two leaf devices, Leaf1 and Leaf2. Two MX304 routers sit in the middle. The monitor runs from the MX304 WAN edge to the reflector at `10.43.30.2` on Leaf2, so its probes cross the whole VRF. The behavior shown is a property of Junos and does not depend on the lab.
+**About the examples in this section.** The Junos EVO examples (ACX) come from the reference network in Figure 1. In that network, the MX304 service-edge gateway acts only as a reflector, so there is no MX sender to show. The Junos sender examples (Figure 2, Figure 3 and the Junos listing in section 4.5) were therefore captured in a separate lab, and that lab is not part of Figure 1. Its VRF, `SC3-VRF`, runs on six devices. At one end are the two WAN edge routers, an MX304 and an MX10004. At the other end are two leaf devices, Leaf1 and Leaf2. Two MX304 routers sit in the middle. The monitor runs from the MX304 WAN edge to the reflector at `10.43.30.2` on Leaf2, so its probes cross the whole VRF. The behavior shown is a property of Junos and does not depend on the lab.
 
-### 4.1 Enabling the reflector
+### Enabling the reflector
 
 The device that owns the reflector address must have the TWAMP responder enabled first. The responder is the part of the device that listens on the test session port and answers each probe; without it the sender gets no reply and the monitor fails with "Connection refused". The configuration hierarchy differs by operating system.
 
@@ -99,11 +99,11 @@ set services rpm twamp server light
 
 The service-edge gateway is an MX304 running Junos, so it uses the second form. The ACX reflector in the aggregation-to-aggregation monitor uses the first.
 
-### 4.2 Choosing the sender: device or interface
+### Choosing the sender: device or interface
 
 The sender picker lists each device and, under it, its interfaces. You can select the device alone or a specific interface. Table 3 shows how each platform reacts.
 
-*Table 3. Sender selection on Junos EVO and Junos.*
+Table: Sender selection on Junos EVO and Junos
 
 | Platform | Device only | Device + interface |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ The cause is the shared plugin. RD cannot stop you selecting an interface on EVO
 
 > **Rule of thumb:** Select the **device**, not an interface, as the sender on both Junos and Junos EVO, and set the **Routing instance** to the service VRF. On EVO, pick an interface address only when you need to set the probe's source address.
 
-### 4.3 The commit error
+### The commit error
 
 Figure 2 shows the Junos (MX304) sender picker with an interface (`ae0.4030`) selected instead of the device alone. This is the input that causes the error below.
 
@@ -131,12 +131,13 @@ Selecting a non-SI interface on a Junos sender, as in Figure 2, produces the fol
 
 The `label` tells you the category: RD could not apply the configuration. The `reason` is the device's own NETCONF answer, and it names the rule that was broken: on classic Junos, only an SI interface is allowed as the destination interface of a TWAMP client. RD keeps retrying, so the event repeats until the monitor is edited. The fix is to change the sender back to the device alone. This is expected behavior of the current RPM TWAMP implementation on Junos, not a fault in RD or the device.
 
-### 4.4 An MX sender in practice
+### An MX sender in practice
 
 With the device selected on its own and the Routing instance set, an MX sender works with the same values as in section 3.1. Figure 3 shows an MX304 sender in a separate lab, targeting a reflector at `10.43.30.2` port 862 through the VRF `SC3-VRF`. The status line reads Healthy with no active events, which is the result to expect when the sender, the reflector and the VRF agree.
 
 ![RPM TWAMP monitor with an MX304 sender (on device): Healthy, no active events.](images/rpm-twamp-monitor-with-an-mx304-sender-on-device-healthy-no--8e9ef2.png)
-### 4.5 What RD pushes to the device
+
+### What RD pushes to the device
 
 RD writes each monitor into a configuration group named `paa-dmgw-plugin-rpm_twamp-mmt-<id>` and applies it with `apply-groups`. Keeping the monitor in its own group separates it from the rest of the configuration, but it also means that a plain `show configuration services` does not show it. To see it, search the whole configuration:
 
@@ -192,7 +193,7 @@ apply-groups paa-dmgw-plugin-rpm_twamp-mmt-<id>;
 
 Table 4 maps each RD form field to its place in the two configurations. The main differences are the name of the target keyword, where `history-size` is set, and the fact that Junos EVO writes a selected interface address as `source-address` whereas Junos does not write it.
 
-*Table 4. Where each RD field appears in the Junos and Junos EVO configuration.*
+Table: Where each RD field appears in the Junos and Junos EVO configuration
 
 | RD field | Junos | Junos EVO |
 | --- | --- | --- |
@@ -203,15 +204,15 @@ Table 4 maps each RD form field to its place in the two configurations. The main
 
 In practice the same RD form produces two different configurations. Use Table 4 when you compare what a monitor shows in RD with what you find on the device.
 
-## 5. Validation
+## Validation
 
-### 5.1 What a healthy monitor looks like
+### What a healthy monitor looks like
 
 A healthy monitor shows **Healthy, no active events**, a green Events timeline and flat graphs. Figure 4 is a 15-minute view of the 4G backhaul monitor. Round-trip time sits between about 0.2 and 0.4 ms and loss stays at 0%. This steady picture is the baseline: any later change in the graphs or in the Events timeline is a real change in the service.
 
 ![A healthy 4G backhaul RPM TWAMP monitor: no active events, RTT low and steady, loss 0%](images/a-healthy-4g-backhaul-rpm-twamp-monitor-no-active-events-rtt-9baba7.png)
 
-### 5.2 Proving the monitor can fail
+### Proving the monitor can fail
 
 A monitor that has never been seen to fail proves little. To prove it can detect a fault, disable the sender's service sub-interface and watch the monitor react. This disables a real attachment circuit, so do it only in a lab or a maintenance window, and run `commit check` first:
 

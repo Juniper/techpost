@@ -21,7 +21,7 @@ hide:
 
   <div class="card-grid">
 
-    <a class="card" href="../../monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/article" data-date="2026-12-04" data-category="Routing Director (ex-Paragon)">
+        <a class="card" href="../../monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/article" data-date="2026-12-04" data-category="Routing Director (ex-Paragon)">
       <img src="../../monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/images/logo.png" class="card-icon" alt="Monitoring L3VPN SLAs with RPM TWAMP on Junos and EVO Using Routing Director">
       <div class="card-text">
         <div class="card-category">Routing Director (ex-Paragon)</div>
