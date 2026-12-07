@@ -21,6 +21,17 @@ hide:
 
   <div class="card-grid">
 
+    <a class="card" href="../../vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article" data-date="2026-12-07" data-category="Security">
+      <img src="../../vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/images/logo.png" class="card-icon" alt="VSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor">
+      <div class="card-text">
+        <div class="card-category">Security</div>
+        <div class="card-title">VSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor</div>
+        <div class="card-description">Virtual firewalls have found their way into real-life deployments for over a decade. The perception is that they are mostly appropriate for smaller deployments in terms of capacity and scale, whether mini-PC or front-end protection for applications hosted in cloud environments. That’s not the case with scaled-up HPE Juniper Networking vSRX. This TechPost article discusses deploying scaled-up vSRX on modern, telco-grade HPE ProLiant DL110 Gen12 server utilizing HPE Hypervisor Stack for a complete end-to-end solution from HPE.</div>
+        <div class="card-subtitle">By Karel Hendrych</div>
+      </div>
+    </a>
+
+
     <a class="card" href="../../monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/article" data-date="2026-12-04" data-category="Routing Director (ex-Paragon)">
       <img src="../../monitoring-l3vpn-slas-with-rpm-twamp-on-junos-and-evo-using-routing-director/images/logo.png" class="card-icon" alt="Monitoring L3VPN SLAs with RPM TWAMP on Junos and EVO Using Routing Director">
       <div class="card-text">

@@ -251,6 +251,7 @@ nav:
     - HPE SRX-SSE Link: articles/hpe-srx-sse-link/article.md
     - Secure Active/Active Multivendor Fabrics with MNHA: articles/secure-activeactive-multivendor-fabrics-with-mnha/article.md
     - 802.1X Integration Guide: articles/802.1x-integration-guide/article.md
+    - VSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor: articles/vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article.md
   - Power Topics:
     - Automate Juniper Apstra with PowerShell: articles/automate-juniper-apstra-with-powershell/article.md
     - Power Observability: articles/juniper-routers-switches-power-observability/article.md
