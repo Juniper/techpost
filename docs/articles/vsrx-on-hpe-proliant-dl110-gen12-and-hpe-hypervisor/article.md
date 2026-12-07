@@ -79,9 +79,8 @@ lspci -vv -s 23:00 | grep LnkSta:
 
 **Firmware:**
 
-System ROM: U77 v1.60
-
-ConnectX-6 Dx: 22.49.1014
+- System ROM: U77 v1.60
+- ConnectX-6 Dx: 22.49.1014
 
 **BIOS Settings:**
 
@@ -431,7 +430,7 @@ As expected, the largest vSRX flavor delivers the best power efficiency, measure
 
 ### Test Settings and Criteria
 
-For UDP, Gbps denotes Layer 2 throughput, and loss tolerance was 0.001%. Multi-session throughput is measured across 16,384 bidirectional UDP sessions using an IMIX packet-size ratio of 7:4:1 (78:570:1500 bytes); the 78-byte IMIX component differs slightly from the standard 64-byte size because of the added tester signature. A single 100GE interface with one client/server VLAN pair carries traffic across 4,096 sessions, and four such interfaces are assigned to the vSRX VM. The streams were configured with both the UDP source and destination ports set to 1024, and the UDP payload consisted of randomized data. Latency includes switching and serves primarily as a relative indicator of test intensity. Baseline latency is 30 μs, measured with 78-byte packets at 1 Mpps in a single session on a 4-core vSRX using the store-and-forward measurement method.
+For UDP, Gbps denotes Layer 2 throughput, and loss tolerance was 0.001%. Multi-session throughput is measured across 16,384 bidirectional UDP sessions using an IMIX packet-size ratio of 7:4:1 (78:570:1500 bytes); the 78-byte IMIX component differs slightly from the standard 64-byte size because of the added tester signature. A single 100GE interface with one client/server VLAN pair carries traffic across 4,096 sessions, and four such interfaces are assigned to the vSRX VM. The streams were configured with both the UDP source and destination ports set to 1024, and the UDP payload consisted of randomized data. Latency includes switching and serves primarily as a relative indicator of test intensity. Baseline latency is 30 us, measured with 78-byte packets at 1 Mpps in a single session on a 4-core vSRX using the store-and-forward measurement method.
 
 For TCP, Gbps also denotes Layer 2 throughput. Transactions Per Second (TPS) denotes the TCP connection rate for 64 kB and 1 kB HTTP GET transactions (one HTTP transaction within one TCP connection). HTTP GET transactions used randomized payload sizes of 57,916 bytes for the 65,536-byte transaction and 135 bytes for the 1,024-byte transaction. TCP was configured for three connection-setup retries. Loss tolerance for TCP was 0.01%.
 
@@ -483,7 +482,7 @@ Interpretation – use of hyperthreading is beneficial in terms of overall throu
 
 Table: UDP single-session performance by vSRX PFE size and frame size – cores only
 
-| PFE size | Frame size (B) | Gbps | Mpps | Avg latency (μs) |
+| PFE size | Frame size (B) | Gbps | Mpps | Avg latency (us) |
 |:-|:-|:-|:-|:-|
 | 4C | 78 | 1.0 | 1.7 | 35 |
 | 4C | 750 | 14.4 | 2.4 | 28 |
@@ -498,7 +497,7 @@ Interpretation – the lower Mpps rate with small frames is somewhat unexpected 
 
 Table: UDP single-session performance by vSRX PFE size and frame size – cores + threads
 
-| PFE size | Frame size (B) | Gbps | Mpps | Avg latency (μs) |
+| PFE size | Frame size (B) | Gbps | Mpps | Avg latency (us) |
 |:-|:-|:-|:-|:-|
 | 8C+8T | 78 | 1.0 | 1.6 | 40 |
 | 8C+8T | 750 | 10.8 | 1.8 | 40 |
@@ -509,7 +508,7 @@ Interpretation – lower single-session performance with hyperthreading is expec
 
 ### UDP Latency
 
-Table: UDP average latency (μs) by vSRX PFE size and frame size – cores only
+Table: UDP average latency (us) by vSRX PFE size and frame size – cores only
 
 | Frame size (B) | 4C | 8C | 16C | 30C |
 |:-|:-|:-|:-|:-|
@@ -518,7 +517,7 @@ Table: UDP average latency (μs) by vSRX PFE size and frame size – cores only
 | 1500 | 74 | 75 | 101 | 95 |
 | IMIX | 72 | 66 | 93 | 75 |
 
-Table: UDP average latency (μs) by vSRX PFE size and frame size – cores + threads
+Table: UDP average latency (us) by vSRX PFE size and frame size – cores + threads
 
 | Frame size (B) | 8C+8T | 15C+15T |
 |:-|:-|:-|
