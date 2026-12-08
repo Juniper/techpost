@@ -247,6 +247,7 @@ nav:
     - SRX Secure Fabric Entry Point: articles/srx-secure-fabric-entry-point/article.md
     - SRX clustering. From Chassis Cluster to MultiNode High Availability: articles/srx-from-chassis-cluster-to-mnha/article.md
     - SRX Multi-Node High Availability (MNHA) with VRRP: articles/srx-mnha-vrrp/article.md
+    - Industrial SRX mk1 (Project Taco): articles/industrial-srx-mk1-project-taco/article.md
     - From SRX Chassis Cluster to MNHA Configurations side by side: articles/from-srx-chassis-cluster-to-mnha-configurations/article.md
     - HPE SRX-SSE Link: articles/hpe-srx-sse-link/article.md
     - Secure Active/Active Multivendor Fabrics with MNHA: articles/secure-activeactive-multivendor-fabrics-with-mnha/article.md

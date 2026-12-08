@@ -1048,6 +1048,16 @@ hide:
       </div>
     </a>
 
+    <a class="card" href="../../industrial-srx-mk1-project-taco/article" data-date="2025-05-22" data-category="Security">
+      <img src="../../industrial-srx-mk1-project-taco/images/logo.png" class="card-icon" alt="Tap Aggregation">
+      <div class="card-text">
+        <div class="card-category">Security</div>
+        <div class="card-title">Industrial SRX mk1 (Project Taco)</div>
+        <div class="card-description">Let's expand on the article on vSRX on mini-PC with details on another platform and use case. This time, the Juniper vSRX is deployed on a specific fanless, rugged.</div>
+        <div class="card-subtitle">By Karel Hendrych</div>
+      </div>
+    </a>
+
     <a class="card" href="../../tap-aggregation-for-network-observability/article" data-date="2025-05-11" data-category="Various Other Topics">
       <img src="../../tap-aggregation-for-network-observability/images/logo.png" class="card-icon" alt="Tap Aggregation">
       <div class="card-text">
