@@ -2,13 +2,13 @@
 
 **Karel Hendrych - 05/22/2025**
 
-Let's expand on the article on [vSRX on mini-PC](https://community.arubanetworks.com/blogs/karel-hendrych/2024/04/21/vsrx-on-mini-pc-with-linux-kvm) with details on another platform and use case. This time, the Juniper vSRX is deployed on a specific fanless, rugged, DIN-mountable, and DC-powered PC for industrial applications, featuring plenty of Ethernet interfaces and 4G/5G connectivity, effectively making it an “Industrial SRX.”
+Let's expand on the article on [vSRX on mini-PC](https://community.arubanetworks.com/blogs/karel-hendrych/2024/04/21/vsrx-on-mini-pc-with-linux-kvm) with details on another platform and use case. This time, the Juniper vSRX is deployed on a specific fanless, rugged, DIN-mountable, and DC-powered PC for industrial applications, featuring plenty of Ethernet interfaces and 4G/5G connectivity, effectively making it an "Industrial SRX."
 
 ![vSRX Industrial](images/figure3.png)
 
 ## Introduction
 
-It is challenging to satisfy all customers in industrial secure networking applications with vendor appliances, as their needs can vary significantly across multiple dimensions—environmental attributes, performance, interface types and counts, storage, and cost.
+It is challenging to satisfy all customers in industrial secure networking applications with vendor appliances, as their needs can vary significantly across multiple dimensions---environmental attributes, performance, interface types and counts, storage, and cost.
 
 Therefore, the vSRX, with a lightweight software stack running on a suitable hardware platform, has been chosen for specific projects.
 
@@ -52,9 +52,9 @@ This serves as a preview for more detailed coverage in the next chapter:
 - The Turbo CPU clock is disabled shortly after boot:
 
 
-The nominal clock is 1.5 GHz (at 49°C/122°F in normal ambient conditions) when the vSRX PFE thread is running, with other threads idling
+The nominal clock is 1.5 GHz (at 49degC/122degF in normal ambient conditions) when the vSRX PFE thread is running, with other threads idling
 
-Otherwise, the sustainable turbo clock can reach a maximum of 3.4 GHz (at about 80°C/176°F) when managed by thermald
+Otherwise, the sustainable turbo clock can reach a maximum of 3.4 GHz (at about 80degC/176degF) when managed by thermald
 - When needed, the CPU clock can be manually controlled within a range of 0.8 to 3.4 GHz
 
 ### Networking Ports
@@ -80,7 +80,7 @@ Sample layout:
 
 ### 4G/5G WWAN Module Overview
 
-The shipped Quectel module has proven effective in the mode of a next-hop router/NAT. The vSRX is leasing an IPv4 address using DHCP from the 192.168.225.0/24 range. The specific vSRX interface bridged to the Linux bridge hosting the 4G/5G module would typically be bound to a separate routing instance with its own default gateway. A practical use case would involve two IPsec tunnels—one via WAN and the other via 4G/5G WWAN—with BGP/BFD within the tunnels to fail over to WWAN in the event of a WAN outage.
+The shipped Quectel module has proven effective in the mode of a next-hop router/NAT. The vSRX is leasing an IPv4 address using DHCP from the 192.168.225.0/24 range. The specific vSRX interface bridged to the Linux bridge hosting the 4G/5G module would typically be bound to a separate routing instance with its own default gateway. A practical use case would involve two IPsec tunnels---one via WAN and the other via 4G/5G WWAN---with BGP/BFD within the tunnels to fail over to WWAN in the event of a WAN outage.
 
 ### Switching Capabilities Add-on
 
@@ -329,7 +329,7 @@ Breakdown of kernel parameters:
 
 - isolcpus - remove CPU 1 to 3 from OS balancing and scheduling
 - rcu_nocbs - removes the CPU 1 to 3 from RCU processing
-- irqaffinity – configures default IRQ affinity to CPU 0 (can be configured also run-time, in /proc/irq/… )
+- irqaffinity -- configures default IRQ affinity to CPU 0 (can be configured also run-time, in /proc/irq/... )
 - mitigations - disables all the performance-impacting in-kernel mitigations for CPU vulnerabilities,
 
 
@@ -338,7 +338,7 @@ not that relevant for single-tenant network appliance
 as side channel attacks are possible only if someone compromised the host/vSRX and can run an application
 
 for those concerned, keep enabled by removing the parameter along with up-to-date Linux kernel and Intel/AMD CPU microcode packages
-- hugepages – prevents memory fragmentation and increases performance for DPDK applications, 8x 1GB hugepages on host with 16GB RAM
+- hugepages -- prevents memory fragmentation and increases performance for DPDK applications, 8x 1GB hugepages on host with 16GB RAM
 - Analyzing output below on given HW to identify devices causing most interrupts on CPU cores where to vSRX is pinned, before and after reboot (complete picture may appear over time, NICs are a good start). After adjustments, interrupts get handled by CPU0 only:
 
 ```
@@ -397,8 +397,8 @@ The /root/scripts folder contains not only startup.sh but also the following con
 - vsrx_recovery_default-image.txt  - contains name of vSRX3 QCOW2 in /root/install folder which gets re-deployed during recovery process
 - vsrx_recovery_periodic.sh, the periodically executed script by crond
 - vsrx_recovery_redeploy.sh - the re-deploy script itself
-- vsrx_recovery_rescue_config.txt – configuration extracted regularly from vSRX rescue configuration, if not present, this file is removed
-- vsrx_recovery_rescue_config.txt_default – default configuration if there is no vsrx_recovery_rescue_config.txt saved
+- vsrx_recovery_rescue_config.txt -- configuration extracted regularly from vSRX rescue configuration, if not present, this file is removed
+- vsrx_recovery_rescue_config.txt_default -- default configuration if there is no vsrx_recovery_rescue_config.txt saved
 
 The scripts assume that a record for vsrx (fxp0 IP address) exists in the host OS's /etc/hosts file.
 
@@ -698,7 +698,7 @@ nft list ruleset
   </cputune>
 ```
 
-- The VM memory size must be aligned (≤) to the configured hugepages
+- The VM memory size must be aligned (<=) to the configured hugepages
 - The vHDD image is placed in /mnt/storage/kvm/vsrx.qcow2.
 - The VM is configured with 3 CPUs and 5 GiB of vRAM.
 
@@ -836,7 +836,7 @@ virsh autostart vrsx
 virsh start vsrx --console
 ```
 
-Sidenote - use virsh edit vsrx after vSRX VM has been defined, otherwise changes won’t be reflected.
+Sidenote - use virsh edit vsrx after vSRX VM has been defined, otherwise changes won't be reflected.
 
 To properly shut down vSRX upon platform power-off or reboot, the /etc/default/libvirt-guests file needs to be adjusted as follows:
 
@@ -859,7 +859,7 @@ A sample vSRX Junos configuration is present in Appendix 3.
 
 Table: Results of performance test in given setup
 
-| Turbo Clock | Ingress Mbps | Ingress kPPS | vSRX PFE Load (%) | host-Os Core 0 Load (%) | CPU Temp (°C) |
+| Turbo Clock | Ingress Mbps | Ingress kPPS | vSRX PFE Load (%) | host-Os Core 0 Load (%) | CPU Temp (degC) |
 |:--|:--|:--|:--|:--|:--|
 | No | 960 | 100 | 16 | 80 | 52 |
 | Yes | 960 | 100 | 9 | 40 | 84 |
@@ -870,7 +870,7 @@ Table: Results of performance test in given setup
 - There is even more potential for the vSRX PFE after changing from one to two PFE cores
 - CPU turbo mode does provide a significant performance uplift when increased packet rates are expected
 
-### Appendix 1 – Complete inxi Output
+### Appendix 1 -- Complete inxi Output
 
 ```
 System:
@@ -1047,7 +1047,7 @@ iface br-wwan inet manual
         post-up bridge vlan del dev br-wwan vid 1 self
 ```
 
-### Appendix 3 – sample vSRX Junos configuration
+### Appendix 3 -- sample vSRX Junos configuration
 
 ```
 set groups license apply-flags omit
@@ -1189,4 +1189,4 @@ set routing-options static route 0.0.0.0/0 next-hop 192.168.100.216
 
 ### Acknowledgements
 
-Thanks to ASRock representative David Wei for delivering and supporting the hardware platform, as well as to all the people who participated in content creation, hardware/software bring-up, and publishing—namely David Kuncar and Nicolas Fevrier. Of course, it would not have been possible to make things happen without all the brilliant open-source software. Finally, thanks to the vSRX/SRX development and product teams for delivering the Swiss Army knife for security and networking.
+Thanks to ASRock representative David Wei for delivering and supporting the hardware platform, as well as to all the people who participated in content creation, hardware/software bring-up, and publishing---namely David Kuncar and Nicolas Fevrier. Of course, it would not have been possible to make things happen without all the brilliant open-source software. Finally, thanks to the vSRX/SRX development and product teams for delivering the Swiss Army knife for security and networking.

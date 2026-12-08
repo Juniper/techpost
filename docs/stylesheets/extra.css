@@ -289,6 +289,19 @@ body:has(.banner-section) .md-content__inner {
     margin-bottom: .0 !important;
 }
 
+/* Content links: Material colors them with --md-primary-fg-color, which is
+   HPE midnight here, so they looked like body text. #068667 keeps a 4.5:1
+   contrast on white (the brand green #01a982 does not). */
+.md-typeset {
+    --md-typeset-a-color: var(--hpe-green-strong);
+}
+
+/* Cards and the banner button are links too, but keep their own text color */
+.md-typeset a.card,
+.md-typeset a.banner-cta {
+    --md-typeset-a-color: var(--hpe-midnight);
+}
+
 
 /* =========================================================
    Header / Navigation / Tabs
