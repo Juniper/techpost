@@ -548,6 +548,81 @@ body:has(.banner-section) .md-content__inner {
     }
 }
 
+/* Phone drawer (below Material's 60em breakpoint, where the table of contents
+   lives in the drawer): show the current article first with its table of
+   contents open under it, then the other articles of the category. By default
+   Material keeps the article in nav order and hides its table of contents in a
+   separate slide-in panel. */
+@media screen and (max-width: 59.984375em) {
+    /* Current page first. Nested lists only, so the top-level menu
+       (Home / All Articles / About us) keeps its order. */
+    .md-nav--primary .md-nav .md-nav__list:has(> .md-nav__item > #__toc) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .md-nav--primary .md-nav .md-nav__list > .md-nav__item:has(> #__toc) {
+        order: -1;
+        border-top: 0;
+    }
+
+    /* Table of contents in the flow of the list instead of a slide-in panel */
+    .md-nav--primary .md-nav__link[for="__toc"] ~ .md-nav--secondary {
+        position: static;
+        display: block;
+        height: auto;
+        padding-bottom: 0.4rem;
+        background-color: transparent;
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    /* Open by default: tapping the page title now collapses it */
+    .md-nav--primary #__toc:checked ~ .md-nav--secondary {
+        display: none;
+    }
+
+    .md-nav--primary .md-nav--secondary > .md-nav__title {
+        display: none;
+    }
+
+    .md-nav--primary .md-nav--secondary > .md-nav__list {
+        overflow: visible;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .md-nav--primary .md-nav--secondary .md-nav__item {
+        border-top: 0;
+    }
+
+    /* Indent per heading level (the .md-nav__link padding above is !important) */
+    .md-nav--primary .md-nav--secondary .md-nav__link {
+        padding-left: 1.2rem !important;
+    }
+
+    .md-nav--primary .md-nav--secondary .md-nav .md-nav__link {
+        padding-left: 1.8rem !important;
+    }
+
+    .md-nav--primary .md-nav--secondary .md-nav .md-nav .md-nav__link {
+        padding-left: 2.4rem !important;
+    }
+
+    /* Chevron in place of the "open panel" icon: down when open, right when collapsed */
+    .md-nav--primary .md-nav__link[for="__toc"] .md-icon::after {
+        -webkit-mask-image: var(--md-nav-icon--next);
+        mask-image: var(--md-nav-icon--next);
+        transform: rotate(90deg);
+        transition: transform 0.25s;
+    }
+
+    .md-nav--primary #__toc:checked ~ .md-nav__link[for="__toc"] .md-icon::after {
+        transform: none;
+    }
+}
+
 
 /* =========================================================
    Footer
