@@ -103,6 +103,8 @@ apt show intel-microcode
 Version: 3.20260210.0ubuntu0.24.04.1
 ```
 
+**Linux Kernel Tunables**
+
 Some of the Linux kernel parameters in */etc/default/grub* are covered [in the previous TechPost](https://community.networking.hpe.com/blogs/karel-hendrych/2025/05/22/industrial-srx-mk1-project-taco). They are used, in part, to dedicate the upper 36 cores and their thread siblings to vSRX. The relaxed security settings assume that the same administrator manages both the vSRX firewall and the compute host, and the environment is not multi-tenant, given the resource demands of a scaled-up vSRX deployment. The IOMMU setting is related to enabling SR-IOV on the ConnectX-6 NICs used for performance evaluation:
 
 ```plaintext
