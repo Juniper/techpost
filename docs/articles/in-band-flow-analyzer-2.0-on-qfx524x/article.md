@@ -2,13 +2,6 @@
 
 **Sarath Gonugunta - 2026-12-15**
 
-<!-- Start your techpost here.
-     Main rules:
-     - One unique Level-1 title per article (the one above)
-     - Make sure your tables and images have captions
-     - Use only the supported Markdown format (see the Markdown guide on the portal)
--->
-
 ## Introduction
 
 The article covers In-Band Flow Analyzer (IFA) 2.0 on the QFX524x. These are Broadcom Tomahawk 5-based switches running Junos OS Evolved, with support starting from release 25.2X100-D20. Also, article talks about how IFA compared to RPM and SNMP followed by IFA modes, design considerations, interoperability and lab observations. 
@@ -245,6 +238,7 @@ There are also parsing constraints. The IFA base and metadata base headers need 
 
 ## Interoperability
 Below is the interoperability matrix of IFA 2.0 with QFX 524x.
+
 Table: Interoperability matrix
 
 | IFA 2.0 Initiator | IFA 2.0 Transit | IFA 2.0 Terminator |

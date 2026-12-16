@@ -21,7 +21,7 @@ hide:
 
   <div class="card-grid">
 
-    <a class="card" href="../../in-band-flow-analyzer-2.0-on-qfx524x/article" data-date="2026-12-15" data-category="Observability, Sampling, Telemetry, SNMP">
+        <a class="card" href="../../in-band-flow-analyzer-2.0-on-qfx524x/article" data-date="2026-12-15" data-category="Observability, Sampling, Telemetry, SNMP">
       <img src="../../in-band-flow-analyzer-2.0-on-qfx524x/images/logo.png" class="card-icon" alt="In-Band Flow Analyzer 2.0 on QFX524x">
       <div class="card-text">
         <div class="card-category">Observability, Sampling, Telemetry, SNMP</div>
