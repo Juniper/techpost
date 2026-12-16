@@ -21,6 +21,17 @@ hide:
 
   <div class="card-grid">
 
+    <a class="card" href="../../in-band-flow-analyzer-2.0-on-qfx524x/article" data-date="2026-12-15" data-category="Observability, Sampling, Telemetry, SNMP">
+      <img src="../../in-band-flow-analyzer-2.0-on-qfx524x/images/logo.png" class="card-icon" alt="In-Band Flow Analyzer 2.0 on QFX524x">
+      <div class="card-text">
+        <div class="card-category">Observability, Sampling, Telemetry, SNMP</div>
+        <div class="card-title">In-Band Flow Analyzer 2.0 on QFX524x</div>
+        <div class="card-description">The article covers In-Band Flow Analyzer (IFA) 2.0 on the QFX524x. These are Broadcom Tomahawk 5-based switches running Junos OS Evolved, with support starting from release 25.2X100-D20. Also, article talks about how IFA compared to RPM and SNMP followed by IFA modes, design considerations, interoperability and lab observations.</div>
+        <div class="card-subtitle">By Sarath Gonugunta</div>
+      </div>
+    </a>
+
+
         <a class="card" href="../../vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article" data-date="2026-12-07" data-category="Security">
       <img src="../../vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/images/logo.png" class="card-icon" alt="VSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor">
       <div class="card-text">
