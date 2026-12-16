@@ -103,9 +103,9 @@ apt show intel-microcode
 Version: 3.20260210.0ubuntu0.24.04.1
 ```
 
-**Linux Kernel Tunables**
+**Linux kernel tunables:**
 
-Some of the Linux kernel parameters in */etc/default/grub* are covered [in the previous TechPost](https://community.networking.hpe.com/blogs/karel-hendrych/2025/05/22/industrial-srx-mk1-project-taco). They are used, in part, to dedicate the upper 36 cores and their thread siblings to vSRX. The relaxed security settings assume that the same administrator manages both the vSRX firewall and the compute host, and the environment is not multi-tenant, given the resource demands of a scaled-up vSRX deployment. The IOMMU setting is related to enabling SR-IOV on the ConnectX-6 NICs used for performance evaluation:
+Some of the Linux kernel parameters in */etc/default/grub* are covered [in the previous TechPost](https://community.networking.hpe.com/blogs/karel-hendrych/2025/05/22/industrial-srx-mk1-project-taco). They are used, in part, to dedicate the upper 36 cores and their thread siblings to vSRX (32 pinned to the VM, 4 spare). The relaxed security settings assume that the same administrator manages both the vSRX firewall and the compute host, and the environment is not multi-tenant, given the resource demands of a scaled-up vSRX deployment. The IOMMU setting is related to enabling SR-IOV on the ConnectX-6 NICs used for performance evaluation:
 
 ```plaintext
 GRUB_CMDLINE_LINUX_DEFAULT="isolcpus=4-39,44-79 rcu_nocbs=4-39,44-79 irqaffinity=2-3 mitigations=off apparmor=0 audit=0 nosoftlockup nmi_watchdog=0 default_hugepagesz=1GB hugepagesz=1G hugepages=112 transparent_hugepage=never intel_iommu=on iommu=pt"
@@ -113,11 +113,14 @@ GRUB_CMDLINE_LINUX_DEFAULT="isolcpus=4-39,44-79 rcu_nocbs=4-39,44-79 irqaffinity
 
 > Sidenote – Junos 26.2R1 vSRX supports [selected Intel NICs](https://networkingdocs.hpe.com/documentation/us/en/software/vsrx/vsrx-consolidated-deployment-guide/vsrx-kvm/topics/concept/security-vsrx-system-requirement-with-kvm.html) with PCI-passthrough.
 
+**SR-IOV and startup script:**
+
 The following startup script at */root/scripts/startup.sh* enables the Performance CPU frequency scaling governor, configures SR-IOV by creating one Virtual Function (VF) per NIC port, and starts the vSRX VM. The script leaves VLAN tagging to the vSRX VM (*ip link set* with either no VLAN or VLAN 0, which the script uses for readability):
 
 ```plaintext
 #!/bin/bash
 cpupower frequency-set -g performance
+
 echo 1 > /sys/devices/pci0000:6b/0000:6b:02.0/0000:6c:00.1/sriov_numvfs
 echo 1 > /sys/devices/pci0000:6b/0000:6b:02.0/0000:6c:00.0/sriov_numvfs
 echo 1 > /sys/devices/pci0000:22/0000:22:02.0/0000:23:00.1/sriov_numvfs
@@ -216,7 +219,7 @@ Let’s explain how the bitmask used to select CPU cores within the vSRX is deri
 
 ![Calculating the CPU pinning bitmask for vSRX using hyperthreaded siblings](images/calculating-the-cpu-pinning-bitmask-for-vsrx-using-hyperthre-cf5229.png)
 
-The complete libvirt XML configuration is provided in [Appendix 1](#appendix-1--vsrx-vm-configuration).
+The complete libvirt XML configuration is provided in [Appendix 1](https://techpost.hpe.com/articles/vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article/#appendix-1-vsrx-vm-configuration).
 
 Here are two CPU utilization examples from the host OS perspective showing the result of CPU pinning for the 30C and 15C+15T PFE VMs by using the *htop* tool. By design, the vSRX DPDK Poll Mode Driver (PMD) keeps the isolated cores at 100% utilization to support low-latency operation:
 
@@ -226,7 +229,7 @@ Here are two CPU utilization examples from the host OS perspective showing the r
 
 ### vSRX Junos Configuration
 
-Let’s examine the vSRX configuration, focusing on features specific to Junos 26.4. These include the ability to configure the number of Flow threads, set a CPU-pinning bitmask from within the vSRX VM, plus the re-introduced ability to set the number of RE cores. The complete vSRX configuration is provided in [Appendix 2](#appendix-2--vsrx-junos-configuration).
+Let’s examine the vSRX configuration, focusing on features specific to Junos 26.4. These include the ability to configure the number of Flow threads, set a CPU-pinning bitmask from within the vSRX VM, plus the re-introduced ability to set the number of RE cores. The complete vSRX configuration is provided in [Appendix 2](https://techpost.hpe.com/articles/vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article/#appendix-2-vsrx-junos-configuration).
 
 Because the vSRX VM uses 64 cores, the automatic RE resource allocation mechanism assigns four cores to the RE in all tested VM layouts. The following configuration explicitly assigns two RE cores:
 
@@ -617,11 +620,11 @@ Interpretation – because vSRX uses a DPDK-based architecture, it continues to 
 
 ### Stability Test
 
-The following vSRX and tester captures are from a run lasting more than 20 hours on the 30C PFE flavor. They show a maximum achievable packet rate of 7.2 Mpps per port (28.8 Mpps total), corresponding to the bandwidth of 345.6 Gbps with 1,500-byte packets and with 0.000% packet loss:
+The following vSRX and tester captures are from a run lasting 48 hours on the 30C PFE flavor. They show a maximum achievable packet rate of 7.2 Mpps per port (28.8 Mpps total), corresponding to the bandwidth of 345.6 Gbps (~43 GB/s) with 1,500-byte packets and with 0.000% packet loss. Overall, nearly 7.5 PB of data across nearly 5 trillion packets were transferred:
 
-![IxNetwork screenshot with 0.000% loss](images/ixnetwork-screenshot-with-0-000-loss-6e939a.png)
+![IxNetwork screenshot showing 0.000% packet loss, packet counts, and data volume in bytes](images/ixnetwork-screenshot-showing-0-000-packet-loss-packet-counts-e008f9.png)
 
-![Junos monitor interface traffic output, totals aligning with tester screen capture](images/junos-monitor-interface-traffic-output-totals-aligning-with--164a0c.png)
+![Junos monitor interface traffic output with packet counters closely aligning with those shown in the IxNetwork screenshot](images/junos-monitor-interface-traffic-output-with-packet-counters--5d48be.png)
 
 ## Appendix 1 – vSRX VM configuration
 
@@ -968,6 +971,7 @@ Sources cited in this article and further reading:
 ## Glossary
 
 - **ALG**: Application Layer Gateway; a firewall function that inspects and adjusts application protocols such as FTP or SIP.
+- **CPS**: Connections Per Second; the rate at which new TCP connections are established.
 - **DPDK**: Data Plane Development Kit; a set of libraries for fast user-space packet processing.
 - **Flow thread**: A PFE thread that performs vSRX session and packet processing.
 - **GT/s**: Gigatransfers per second; the PCIe signaling rate per lane.
@@ -978,8 +982,11 @@ Sources cited in this article and further reading:
 - **iLO**: HPE Integrated Lights-Out; the server management controller.
 - **IOMMU**: Input-Output Memory Management Unit; hardware that isolates and maps device DMA.
 - **KVM / libvirt**: Linux kernel-based virtual machine hypervisor and the management toolkit and XML format used to define VMs.
+- **L1 throughput**: Throughput measured at Layer 1, including Ethernet preamble and inter-frame gap in addition to L2 frames.
 - **L2 throughput**: Throughput measured at Layer 2, including Ethernet headers.
 - **MPLS**: Multiprotocol Label Switching; a label-based forwarding technology.
+- **Mpps**: Million packets per second.
+- **NIC**: Network Interface Card.
 - **NIC RSS hash**: The packet fields (for example the five-tuple) a NIC uses to spread traffic across receive queues.
 - **NUMA**: Non-Uniform Memory Access; a memory architecture in which access time depends on CPU-to-memory locality.
 - **NVMe**: Non-Volatile Memory Express; a protocol for fast SSD access over PCIe.
@@ -987,12 +994,17 @@ Sources cited in this article and further reading:
 - **PF / VF**: Physical Function (the NIC port) and Virtual Function (a lightweight virtual NIC created from it via SR-IOV).
 - **PFE**: Packet Forwarding Engine; the vSRX data plane.
 - **PMD**: Poll Mode Driver; a DPDK driver that polls the NIC continuously.
+- **QFX**: HPE Juniper Networking QFX series switches; a QFX10K interconnected the testers and the server.
 - **RDIMM**: Registered DIMM; server memory module with a register buffering address and command signals.
 - **RE**: Junos Routing Engine; the vSRX control plane.
 - **RSS (HW-RSS / SW-RSS)**: Receive Side Scaling; distributes incoming traffic across CPU cores, either in NIC hardware or in software using I/O threads.
 - **SR-IOV**: Single Root I/O Virtualization; lets one physical NIC present multiple virtual functions directly to VMs.
+- **TCP**: Transmission Control Protocol; connection-oriented transport used for the HTTP tests.
 - **TPS**: Transactions Per Second; here the TCP connection rate for HTTP GET transactions.
+- **UDP**: User Datagram Protocol; connectionless transport used for the throughput and latency tests.
 - **VLAN**: Virtual LAN; Layer 2 traffic segmentation using 802.1Q tags.
+- **vCPU**: Virtual CPU presented to a VM.
+- **VM**: Virtual Machine.
 - **VME**: HPE VM Essentials; the HPE virtualization offering that includes the HVM hypervisor, managed by Morpheus.
 - **VR**: Virtual router; a routing instance with its own routing table.
 - **vSRX**: HPE Juniper Networking virtual SRX firewall running Junos.
