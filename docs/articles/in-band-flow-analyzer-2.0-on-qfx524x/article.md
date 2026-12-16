@@ -26,7 +26,7 @@ The implementation discussed here focuses on the Broadcom Tomahawk 5-based QFX52
 
 Consider a simple three-switch fabric:
 
-> **Host A → Leaf → Spine → Leaf → Host B**
+> **Host A -> Leaf -> Spine -> Leaf -> Host B**
 
 An application reports elevated latency.
 
@@ -205,7 +205,7 @@ On QFX524x, VXLAN IFA operates on the outer packet.
 The supplied design describes the packet after initiation as:
 
 ```plaintext
-Outer Ethernet → Outer IP → IFA Header → Outer L4 → IFA Metadata → VXLAN → Inner packet
+Outer Ethernet -> Outer IP -> IFA Header -> Outer L4 -> IFA Metadata -> VXLAN -> Inner packet
 ```
 IFA initiation can therefore occur together with VXLAN encapsulation and termination together with VXLAN decapsulation. 
 
