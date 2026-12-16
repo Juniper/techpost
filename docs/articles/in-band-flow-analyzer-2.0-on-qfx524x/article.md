@@ -264,7 +264,7 @@ IFA 2.0 on QFX524x has implementation-specific constraints that should be consid
 
 ## Lab observations
 We validated using 3 switch QFX524x fabric with two leaves, a spine, Linux traffic endpoints, and collector functionality. Testing covered routed L3 and probe mode.
-For our L3 probe-mode testing, the measured aggregate residence time across three reporting hops was approximately **2.005 μs**, with individual hop measurements in approximately the **637 to 717 ns** range.
+For our L3 probe-mode testing, the measured aggregate residence time across three reporting hops was approximately **2.005 us**, with individual hop measurements in approximately the **637 to 717 ns** range.
 
 The block diagram below shows the topology: an Initiator (leaf), a Transit (spine), and a Terminator (leaf), with host1 and host2 communicating across them.
 
