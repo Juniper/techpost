@@ -30,9 +30,7 @@ Consider a simple three-switch fabric:
 
 An application reports elevated latency.
 
-An active monitoring mechanism can tell us that the path became slower. Interface telemetry might show that a queue on the spine was busy. SNMP might show interface counters increasing.
-
-But identifying the switch that contributed to latency is important. 
+An active monitoring mechanism can tell us that the path became slower. Interface telemetry might show that a queue on the spine was busy. SNMP might show interface counters increasing. But identifying the switch that contributed to latency is important. 
 
 IFA is designed to follow the forwarding path and associate telemetry information with the packet as it crosses individual devices. Instead of only asking "How healthy is this switch?" or "How long did the path take?", the operator now can validate the flow at each hop which contributes to the fundamental value proposition of IFA. 
 
@@ -66,11 +64,9 @@ Telemetry accompanies the monitored traffic or a sampled copy of that traffic, a
 
 A useful way to think about the three techniques is:
 
-**RPM measures the path.**
-
-**Streaming telemetry measures the devices.**
-
-**IFA measures the flow's experience through the devices.**
+- RPM measures the path.
+- Streaming telemetry measures the devices.
+- IFA measures the flow's experience through the devices.
 
 ## From "the fabric is slow" to "this hop caused the delay"
 
@@ -90,13 +86,7 @@ IFA can provide a much more direct correlation:
 
 That level of attribution is particularly valuable in dense AI fabrics and latency-sensitive environments where relatively short congestion events can materially affect distributed workloads.
 
-IFA should therefore complement rather than replace existing telemetry.
-
-**RPM** remains useful for synthetic path and SLA measurement.
-
-**Streaming telemetry and SNMP** remain essential for continuous device and interface monitoring.
-
-**IFA** provides packet-oriented, hop-by-hop visibility when the objective is to determine where a particular flow experienced latency or congestion.
+IFA should therefore complement rather than replace existing telemetry. **RPM** remains useful for synthetic path and SLA measurement. **Streaming telemetry and SNMP** remain essential for continuous device and interface monitoring. **IFA** provides packet-oriented, hop-by-hop visibility when the objective is to determine where a particular flow experienced latency or congestion.
 
 ## How IFA 2.0 works
 
@@ -107,7 +97,7 @@ An IFA domain contains three functional roles:
 
 The telemetry metadata moves through these roles as the IFA packet traverses the network. 
 
-#### Initiator
+### Initiator
 
 The initiator identifies traffic of interest, samples the flow, and begins the IFA operation.
 
@@ -118,22 +108,21 @@ Depending on the operating mode, it either:
 
 A firewall filter can be used to identify the flow of interest, while an IFA profile defines parameters such as sampling behavior. 
 
-#### Transit
+### Transit
 The transit device recognizes the IFA packet and appends its own metadata.
 
 One useful operational characteristic on QFX is that a transit device does not require the same flow filter and flow-type configuration used at the initiator and terminator. This helps keep the configuration on intermediate spine devices relatively simple. 
 
-#### Terminator
+### Terminator
 The terminator identifies the IFA traffic and completes the measurement operation.
 
 For live traffic, a copy of the original packet is created, and the IFA information is removed before the original traffic continues toward the destination. The telemetry-bearing information packet is then exported toward a collector. For QFX524x, the collected IFA information is exported through IPFIX PSAMP mirror encapsulation. 
 
-#### IFA packet journey
+### IFA packet journey
 
 ![IFA packet journey](images/ifa-packet-journey-dd007a.png)
 
 Initiator identifies the flows and adds metadata, transit and terminator parses the IFA flows and then adds the metadata. So, as the packet traverses the network metadata is added to the packet. In the end, terminator encapsulates and forwards the packet to the collector. There is a difference in how the packet is treated and added metadata based on the configuration mode, which will be discussed in the next section.
-
 
 ## Live mode versus probe mode
 
@@ -179,7 +168,8 @@ A hop can contribute information including:
 - current queue occupancy
 - peak queue occupancy
 
-#### Residence time: the key latency metric
+### Residence time: the key latency metric
+
 It is important not to confuse IFA residence time with conventional externally measured switch latency.
 
 IFA's **Residence Time Nano Seconds** represents the packet's measured residence through the relevant forwarding processing represented by the hardware timestamps of that hop. It is the time difference the packet takes between ingress and egress of a switch
@@ -187,6 +177,7 @@ IFA's **Residence Time Nano Seconds** represents the packet's measured residence
 And because the same record also carries queue and congestion information, the operator can correlate the increased residence time with the conditions occurring at that hop.
 
 ## Why Tomahawk 5 changes the implementation
+
 A particularly important architectural difference exists on the QFX524x platform.
 
 Earlier IFA implementations based on older ASIC generations could rely on embedded firmware for operations such as telemetry handling and formatting. On Tomahawk 5, the IFA functionality described in these resources is implemented directly through ASIC hardware logic rather than an IFA firmware component.
@@ -198,6 +189,7 @@ But that architecture also has an important consequence that the QFX524x termina
 Instead, the complete IFA packet is mirror-encapsulated into **IPFIX PSAMP** and sent toward the collector. One IPFIX PSAMP packet is generated for each terminated IFA packet. 
 
 ## IFA for EVPN-VXLAN fabrics
+
 IFA becomes particularly interesting in modern EVPN-VXLAN fabrics, where the packet visible to the underlay is encapsulated.
 
 On QFX524x, VXLAN IFA operates on the outer packet.
@@ -215,28 +207,35 @@ There are two significant implementation considerations.
 - Second, terminated VXLAN IFA packets exported toward the collector do not contain terminator-node metadata. Consequently, the exported VXLAN telemetry represents the initiator and transit metadata, whereas L3 operation can represent all three roles.
 
 ## Design considerations before deployment
+
 IFA inserts information into packets and, depending on the mode, creates additional traffic. Several design considerations therefore matter.
 
-#### Account for MTU
+### Account for MTU
+
 IFA metadata consumes packet space.
 
 The initiator adds **40 bytes**, consisting of the IFA/base metadata structure, while an IFA transit hop adds **32 bytes** of additional metadata. Interfaces along the IFA path therefore need an MTU that accommodates the expected metadata growth. 
 
-#### Assign unique device IDs
+### Assign unique device IDs
+
 Each participating hop should have a unique device ID. If automatic device-ID generation is used, the implementation uses the last 20 bits of the router ID.
  
-#### Choose the sampling rate carefully
+### Choose the sampling rate carefully
+
 More aggressive sampling produces more IFA copies in probe mode. That can increase load on egress and internal loopback resources used during the two-phase processing (EPRC: Egress Pipeline Recirculate). Sampling therefore needs to balance visibility against telemetry overhead. 
 
-#### Account for internal mirror resources
+### Account for internal mirror resources
+
 Configuring an IFA terminator creates an internal mirror session. This reduces the number of user-configurable mirror sessions from eight to seven.
 
 ## Scale and packet-processing considerations
+
 The TH5 implementation can support a hop limit up to **250 hops**, including IFA and non-IFA devices between initiation and termination. However, metadata is appended only by IFA-enabled devices, so metadata-stack sizing represents the participating IFA hops rather than every physical hop along the path. 
 
 There are also parsing constraints. The IFA base and metadata base headers need to fall within the first **190 bytes** for transit or termination processing; otherwise the packet can be treated as a non-IFA packet. 
 
 ## Interoperability
+
 Below is the interoperability matrix of IFA 2.0 with QFX 524x.
 
 Table: Interoperability matrix
@@ -250,6 +249,7 @@ Table: Interoperability matrix
 It is important to remember, interoperability should be validated against the intended role of each switch, not simply by checking whether a platform has IFA support.
 
 ## Know the current platform boundaries
+
 IFA 2.0 on QFX524x has implementation-specific constraints that should be considered during design. Some of the important limitations are listed below: 
 - no IFA 2.0 for L2 switched traffic;
 - no metadata fragmentation;
@@ -263,6 +263,7 @@ IFA 2.0 on QFX524x has implementation-specific constraints that should be consid
 - For VxLAN flows, IFA terminated packets sent to collector will NOT have terminator node metadata.
 
 ## Lab observations
+
 We validated using 3 switch QFX524x fabric with two leaves, a spine, Linux traffic endpoints, and collector functionality. Testing covered routed L3 and probe mode.
 For our L3 probe-mode testing, the measured aggregate residence time across three reporting hops was approximately **2.005 us**, with individual hop measurements in approximately the **637 to 717 ns** range.
 
@@ -271,7 +272,6 @@ The block diagram below shows the topology: an Initiator (leaf), a Transit (spin
 ![lab setup](images/lab-setup-ef92d1.png)
 
 **Initiator configuration:**
-
 
 ```plaintext
 set services inband-flow-telemetry device-id 1
@@ -298,6 +298,7 @@ set services inband-flow-telemetry device-id 2
 On transit, only defining the device-id is sufficient. Transit inserts the metadata whether the packet is in in-band or probe mode. 
 
 **Terminator configuration:**
+
 ```plaintext
 set services inband-flow-telemetry device-id 3
 set services inband-flow-telemetry flow-type l3
@@ -315,6 +316,7 @@ Observations:
 Device-id, flow-type and filter are defined on the terminator. Also, collector information is defined on the Terminator. 1 IPFIX PSAMP packet will be sent to the collector for each IFA packet. Collector periodically syncs up to ToD within the wrap around time and use it along with 20-bit from metadata to derive Rx Timestamp seconds. 
 
 Below is the decoder output when there is no congestion between the nodes. A decoder is used to analyze the collected flows at the collector. 
+
 ```plaintext
 =========================================================================
 [02:51:58] IFA Record | Seq:33489929 | Hops:3 | From:192.85.30.1
@@ -339,11 +341,13 @@ Below is the decoder output when there is no congestion between the nodes. A dec
   -----------------------------------------------------------------------
   Total end-to-end                            2,005 ns       2.005 us
 ```
+
 Observations: 
 
 A latency range between 637 ns to 717 ns is seen here with a total of 2005 ns across 3 nodes. Congestion status, total number of hops, device-id, Queue depth etc. are displayed. Ingress port and Egress port for each node is identified. This represents the hardware port and the following command displays the user identifiable port number. 
 
 In the below output, we can identify Ingress port 33 and Egress port 55 of Terminator are channel-0/0/4:0 and channel-0/0/8:0 respectively.
+
 ```plaintext
 Stream numbers corresponding to port numbers:
 [vrf:none] root@IFA-Terminator:~# cli-pfe
@@ -365,7 +369,9 @@ channel-0/0/7:0    800G    Chan_Online   Unknown        up      down    unknown 
 channel-0/0/8:0    400G    Chan_Online   Tune_Ok        up      up      up        up        0       55   disable
 <<<<< truncated output >>>>>>
 ```
+
 Now, congestion is introduced in the flow at the initiator . Below is the decoder output of the captured flow. 
+
 ```plaintext
 =========================================================================
 [03:30:24] IFA Record | Seq:44480917 | Hops:3 | From:192.85.30.1
@@ -390,6 +396,7 @@ Now, congestion is introduced in the flow at the initiator . Below is the decode
   -----------------------------------------------------------------------
   Total end-to-end                       10,322,291 ns    10322.291 us
 ```
+
 In the above output, at the initiator the latency increased to 10,320,930 ns which contributed to the total increase in latency across all nodes. 
 
 ***Note:** These values should be treated as observations from this particular validation environment rather than universal QFX forwarding-latency specifications.*
@@ -407,6 +414,7 @@ By accumulating telemetry across the forwarding path, it can expose **per-hop re
 The QFX524x implementation is particularly interesting because Tomahawk 5 performs the IFA telemetry processing in hardware, while the terminator exports the telemetry-bearing packet through IPFIX PSAMP. That architecture delivers data-plane telemetry without placing the measurement operation on the host CPU, but it also introduces practical considerations such as PSAMP decoding, sampling design, MTU sizing, and collector reachability. 
 
 ## Acknowledgements
+
 I would like to sincerely thank my colleagues from the DCN PLM and TME teams for their collaboration, valuable feedback, and support throughout this work. 
 
 Special thanks to **Ridha Hamidi** for his guidance and contribution in building the demo and for sharing his technical expertise and insights throughout the process. Also, thanks to **Riti Sharma** in her support for the lab. 
