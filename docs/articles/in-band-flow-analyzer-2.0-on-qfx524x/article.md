@@ -74,15 +74,15 @@ IFA 2.0 changes the troubleshooting question.
 
 Without per-flow hop telemetry, an operator may know:
 
-==Latency increased.==
+**Latency increased.**
 
 Device telemetry might narrow that down further:
 
-==One spine queue experienced elevated utilization.==
+**One spine queue experienced elevated utilization.**
 
 IFA can provide a much more direct correlation:
 
-==**This sampled flow encountered increased residence time on this specific network hop, on this egress queue, while this congestion state was recorded.**==
+**This sampled flow encountered increased residence time on this specific network hop, on this egress queue, while this congestion state was recorded.**
 
 That level of attribution is particularly valuable in dense AI fabrics and latency-sensitive environments where relatively short congestion events can materially affect distributed workloads.
 
