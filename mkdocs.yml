@@ -263,6 +263,7 @@ nav:
     - OpenJTS Network Observability with Streaming Telemetry: articles/introducing-openjts-telemetry-stack/article.md
     - IPv6 Observability: articles/srv6-observability/article.md
     - Enhancing Synchronization Networks with Passive Port Monitoring (PPM): articles/enhancing-network-synchronization-with-ppm/article.md
+    - In-Band Flow Analyzer 2.0 on QFX524x: articles/in-band-flow-analyzer-2.0-on-qfx524x/article.md
   - Apstra:
     - Juniper Apstra Introducing a True IBNS: articles/juniper-apstra-introducing-a-true-ibns/article.md
     - Apstra IP Fabric Reference Design: articles/apstra-ip-fabric-reference-design/article.md
