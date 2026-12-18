@@ -21,7 +21,7 @@ hide:
 
   <div class="card-grid">
 
-    <a class="card" href="../../bgp-routing-security-making-routing-information-trustworthy/article" data-date="2026-12-18" data-category="Routing">
+        <a class="card" href="../../bgp-routing-security-making-routing-information-trustworthy/article" data-date="2026-12-18" data-category="Routing">
       <img src="../../bgp-routing-security-making-routing-information-trustworthy/images/logo.png" class="card-icon" alt="BGP Routing Security Making Routing Information Trustworthy">
       <div class="card-text">
         <div class="card-category">Routing</div>
