@@ -1,4 +1,4 @@
-# VSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor
+# vSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor
 
 **Karel Hendrych - 2026-12-07**
 
