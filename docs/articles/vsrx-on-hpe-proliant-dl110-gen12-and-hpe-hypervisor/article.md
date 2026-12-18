@@ -168,7 +168,7 @@ pci@0000:6c:01.2  ens2f1v0         network        ConnectX Family mlx5Gen Virtua
 
 ### vSRX Firewall
 
-The selected software version is 26.4B1, the first beta release from the 26.4 code train. This is expected to be generally available by the end of 2026. This version was chosen because it allows the vSRX CPU layout to be adjusted from within the vSRX instance. The background to CPU allocation is as follows:
+The selected software version is 26.4B1, the first beta release from the 26.4 code train. Junos 26.4R1 is expected to be generally available in Q1 2027. This version was chosen because it allows the vSRX CPU layout to be adjusted from within the vSRX instance. The background to CPU allocation is as follows:
 
 - RE (Routing Engine) — Junos 26.4 reverses a change introduced in Junos 25.2, which deprecated manual selection of the number of RE cores in favor of automatic allocation (see the “[*Default CPU Core Allocation*](https://networkingdocs.hpe.com/documentation/us/en/software/vsrx/vsrx-consolidated-user-guide/vsrx-aws/topics/concept/security-vsrx-feature-support.html)”).
 
