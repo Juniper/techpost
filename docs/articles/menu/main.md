@@ -21,6 +21,17 @@ hide:
 
   <div class="card-grid">
 
+    <a class="card" href="../../post-quantum-cryptography-why-the-ai-era-is-forcing-us-to-rethink-digital-security/article" data-date="2026-12-18" data-category="Security">
+      <img src="../../post-quantum-cryptography-why-the-ai-era-is-forcing-us-to-rethink-digital-security/images/logo.png" class="card-icon" alt="Post-Quantum Cryptography Why the AI Era Is Forcing Us to Rethink Digital Security">
+      <div class="card-text">
+        <div class="card-category">Security</div>
+        <div class="card-title">Post-Quantum Cryptography Why the AI Era Is Forcing Us to Rethink Digital Security</div>
+        <div class="card-description">&gt; Disclaimer: This post reflects public information available as of December 4, 2026. Post-quantum cryptography, AI-assisted cryptanalysis and government guidance are changing rapidly, and some details remain undisclosed. Statements, timelines and recommendations may change, so please check the references and official sources for the latest information.</div>
+        <div class="card-subtitle">By Farooq Chaudhary</div>
+      </div>
+    </a>
+
+
     <a class="card" href="../../bgp-routing-security-making-routing-information-trustworthy/article" data-date="2026-12-18" data-category="Routing">
       <img src="../../bgp-routing-security-making-routing-information-trustworthy/images/logo.png" class="card-icon" alt="BGP Routing Security Making Routing Information Trustworthy">
       <div class="card-text">
