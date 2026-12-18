@@ -21,6 +21,17 @@ hide:
 
   <div class="card-grid">
 
+    <a class="card" href="../../bgp-routing-security-making-routing-information-trustworthy/article" data-date="2026-12-18" data-category="Routing">
+      <img src="../../bgp-routing-security-making-routing-information-trustworthy/images/logo.png" class="card-icon" alt="BGP Routing Security Making Routing Information Trustworthy">
+      <div class="card-text">
+        <div class="card-category">Routing</div>
+        <div class="card-title">BGP Routing Security Making Routing Information Trustworthy</div>
+        <div class="card-description">BGP carries every route on the Internet. It was built on trust. Any network can announce any prefix, and its neighbors will usually believe it. Routing security adds the checks that BGP lacks.</div>
+        <div class="card-subtitle">By Santosh Kolenchery</div>
+      </div>
+    </a>
+
+
         <a class="card" href="../../in-band-flow-analyzer-2.0-on-qfx524x/article" data-date="2026-12-15" data-category="Observability, Sampling, Telemetry, SNMP">
       <img src="../../in-band-flow-analyzer-2.0-on-qfx524x/images/logo.png" class="card-icon" alt="In-Band Flow Analyzer 2.0 on QFX524x">
       <div class="card-text">
