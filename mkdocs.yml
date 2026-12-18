@@ -255,6 +255,7 @@ nav:
     - 802.1X Integration Guide: articles/802.1x-integration-guide/article.md
     - vSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor: articles/vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article.md
     - Post-Quantum Cryptography Why the AI Era Is Forcing Us to Rethink Digital Security: articles/post-quantum-cryptography-why-the-ai-era-is-forcing-us-to-rethink-digital-security/article.md
+    - SRX IPsec-in-IPsec: articles/srx-ipsec-in-ipsec/article.md
   - Power Topics:
     - Automate Juniper Apstra with PowerShell: articles/automate-juniper-apstra-with-powershell/article.md
     - Power Observability: articles/juniper-routers-switches-power-observability/article.md
