@@ -32,7 +32,7 @@ hide:
     </a>
 
 
-                <a class="card" href="../../vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article" data-date="2026-12-07" data-category="Security">
+                    <a class="card" href="../../vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/article" data-date="2026-12-07" data-category="Security">
       <img src="../../vsrx-on-hpe-proliant-dl110-gen12-and-hpe-hypervisor/images/logo.png" class="card-icon" alt="vSRX on HPE ProLiant DL110 Gen12 and HPE Hypervisor">
       <div class="card-text">
         <div class="card-category">Security</div>
