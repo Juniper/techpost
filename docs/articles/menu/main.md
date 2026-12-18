@@ -21,7 +21,7 @@ hide:
 
   <div class="card-grid">
 
-    <a class="card" href="../../post-quantum-cryptography-why-the-ai-era-is-forcing-us-to-rethink-digital-security/article" data-date="2026-12-18" data-category="Security">
+        <a class="card" href="../../post-quantum-cryptography-why-the-ai-era-is-forcing-us-to-rethink-digital-security/article" data-date="2026-12-18" data-category="Security">
       <img src="../../post-quantum-cryptography-why-the-ai-era-is-forcing-us-to-rethink-digital-security/images/logo.png" class="card-icon" alt="Post-Quantum Cryptography Why the AI Era Is Forcing Us to Rethink Digital Security">
       <div class="card-text">
         <div class="card-category">Security</div>
