@@ -21,7 +21,7 @@ hide:
 
   <div class="card-grid">
 
-    <a class="card" href="../../srx-ipsec-in-ipsec/article" data-date="2026-12-18" data-category="Security">
+        <a class="card" href="../../srx-ipsec-in-ipsec/article" data-date="2026-12-18" data-category="Security">
       <img src="../../srx-ipsec-in-ipsec/images/logo.png" class="card-icon" alt="SRX IPsec-in-IPsec">
       <div class="card-text">
         <div class="card-category">Security</div>

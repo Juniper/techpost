@@ -60,7 +60,7 @@ SOF Throughput Capacity            1400         1400           0
 
 ## Demo Topology
 
-The demo topology consolidates four devices---or, more typically, four pairs in a production deployment---into a pair of SRX4700s. This saves on high-end equipment needed for the lab and demonstrates Junos's ability to create virtual routers. As a side effect, this design demonstrates TRIO offloading performance by applying twice the load typically seen in the real world (double encrypting with IPsec in the same device).
+The demo topology consolidates four devices or, more typically, four pairs in a production deployment into a pair of SRX4700s. This saves on high-end equipment needed for the lab and demonstrates Junos's ability to create virtual routers. As a side effect, this design demonstrates TRIO offloading performance by applying twice the load typically seen in the real world (double encrypting with IPsec in the same device).
 
 On the left, traffic traverses the inner zones and undergoes the first IPsec pass, generating inner ESP traffic (a tunnel between the *inner-untrust* zones). An external device - HPE PTX - transports this traffic between the *inner-untrust* and *outer-trust* zones. The *outer-trust* zone then serves as the entry point for a second layer of IPsec encryption, with the resulting traffic transported between the *outer-untrust* zones.
 
@@ -891,7 +891,7 @@ The SRX4700 demonstrates that high-performance, multi-layer encryption no longer
 - **PQC** — Post-Quantum Cryptography
 - **PSK** — Pre-Shared Key
 - **PTX** — Juniper PTX Series Router
-- **RSA** — Rivest--Shamir--Adleman (public-key cryptosystem)
+- **RSA** — Rivest-Shamir-Adleman (public-key cryptosystem)
 - **SA** — Security Association
 - **SAK** — Secure Association Key (MACsec)
 - **SCI** — Secure Channel Identifier (MACsec)
