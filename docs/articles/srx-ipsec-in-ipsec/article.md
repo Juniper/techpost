@@ -10,7 +10,7 @@ This article describes advancements to the HPE Juniper SRX firewall in high-spee
 
 ## Introduction
 
-In our previous TechPost article we discussed the new inline IPsec feature that came in Junos 25.2 for the SRX4700. This was published here [SRX4700 100Gbps Full Duplex IPsec tunnel](https://community.networking.hpe.com/blogs/karel-hendrych/2025/11/05/srx4700-100gbps-full-duplex-ipsec-tunnel). For straightforward IPsec use cases this demonstrated the game-changing power of HPE Juniper TRIO silicon to create an order of magnitude performance improvement over previous IPsec solutions.
+In our previous TechPost article we discussed the new inline IPsec feature that came in Junos 25.2 for the SRX4700. This was published here [SRX4700 100Gbps Full Duplex IPsec tunnel](https://techpost.hpe.com/articles/srx4700-100gbps-full-duplex-ipsec-tunnel/article/). For straightforward IPsec use cases this demonstrated the game-changing power of HPE Juniper TRIO silicon to create an order of magnitude performance improvement over previous IPsec solutions.
 
 With the addition of features in Junos 25.2 through 26.2, service chaining this capability with other SRX features creates unique solutions in the marketplace and solves what have previously been hard problems where there are elephant flows within a single IPsec tunnel. These solutions included in this article and lab cover:
 
@@ -72,9 +72,9 @@ The Junos software release tested was 26.2R1-S2.3.
 
 ## Configuration Breakdown
 
-This chapter walks through the configuration of SRX4700-201 and its final section covers the differences between SRX4700-206 and SRX4700-201. The complete configuration files are in [Appendix 1](#_Appendix_1_-).
+This chapter walks through the configuration of SRX4700-201 and its final section covers the differences between SRX4700-206 and SRX4700-201. The complete configuration files are in [Appendix 1](https://techpost.hpe.com/articles/srx-ipsec-in-ipsec/article/#appendix-1-complete-srx-configuration).
 
-A previous article on [SRX4700 100Gbps tunnels](https://community.networking.hpe.com/blogs/karel-hendrych/2025/11/05/srx4700-100gbps-full-duplex-ipsec-tunnel) explains some items in greater detail and will be referenced throughout this walkthrough. The main differences are the two IPsec passes on the same device and the MACsec configuration.
+A previous article on [SRX4700 100Gbps tunnels](https://techpost.hpe.com/articles/srx4700-100gbps-full-duplex-ipsec-tunnel/article/) explains some items in greater detail and will be referenced throughout this walkthrough. The main differences are the two IPsec passes on the same device and the MACsec configuration.
 
 > Sidenote - although this article uses Pre-Shared Keys for IPsec, the SRX supports RSA-4096 and ECDSA-384/521 certificates, as well as DH groups 20 and 21 (384-bit and 521-bit ECP) for more modern IKE negotiation.
 
@@ -845,7 +845,7 @@ The SRX4700 demonstrates that high-performance, multi-layer encryption no longer
 
 ## References
 
-- [SRX4700 100Gbps Full Duplex IPsec tunnel](https://community.networking.hpe.com/blogs/karel-hendrych/2025/11/05/srx4700-100gbps-full-duplex-ipsec-tunnel): previous article on inline IPsec on the SRX4700
+- [SRX4700 100Gbps Full Duplex IPsec tunnel](https://techpost.hpe.com/articles/srx4700-100gbps-full-duplex-ipsec-tunnel/article/): previous article on inline IPsec on the SRX4700
 - [Quantum-safe IPsec VPN (Junos documentation)](https://networkingdocs.hpe.com/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/quantum-safe-ipsec-vpn.html): post-quantum preshared key (PPK) configuration
 - [RFC 8784: Mixing Preshared Keys in the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-quantum Security](https://www.rfc-editor.org/info/rfc8784/): the standard behind PPK key mixing
 - [RFC 4303: IP Encapsulating Security Payload (ESP)](https://www.rfc-editor.org/info/rfc4303/): ESP, the IP protocol 50 traffic carried in the nested tunnels
