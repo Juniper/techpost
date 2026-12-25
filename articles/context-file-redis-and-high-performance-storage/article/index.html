@@ -204,32 +204,32 @@
 <a id=__codelineno-7-11 name=__codelineno-7-11></a><span class=k>2.</span> Parse the output: extract total LSP count and the list of LSP IDs
 <a id=__codelineno-7-12 name=__codelineno-7-12></a><span class=k>3.</span> Execute the Python snippet below, substituting the parsed values into <span class=sb>`lsdb_data`</span>:
 <a id=__codelineno-7-13 name=__codelineno-7-13></a>
-<a id=__codelineno-7-14 name=__codelineno-7-14></a>```python
-<a id=__codelineno-7-15 name=__codelineno-7-15></a>import redis, json, time
+<a id=__codelineno-7-14 name=__codelineno-7-14></a><span class=sb>```python</span>
+<a id=__codelineno-7-15 name=__codelineno-7-15></a><span class=kn>import</span><span class=w> </span><span class=nn>redis</span><span class=o>,</span><span class=w> </span><span class=nn>json</span><span class=o>,</span><span class=w> </span><span class=nn>time</span>
 <a id=__codelineno-7-16 name=__codelineno-7-16></a>
-<a id=__codelineno-7-17 name=__codelineno-7-17></a>client = redis.Redis(host='localhost', port=6379, db=0)
-<a id=__codelineno-7-18 name=__codelineno-7-18></a>ts     = int(time.time())
-<a id=__codelineno-7-19 name=__codelineno-7-19></a>router = "R1"
+<a id=__codelineno-7-17 name=__codelineno-7-17></a><span class=n>client</span> <span class=o>=</span> <span class=n>redis</span><span class=o>.</span><span class=n>Redis</span><span class=p>(</span><span class=n>host</span><span class=o>=</span><span class=s1>'localhost'</span><span class=p>,</span> <span class=n>port</span><span class=o>=</span><span class=mi>6379</span><span class=p>,</span> <span class=n>db</span><span class=o>=</span><span class=mi>0</span><span class=p>)</span>
+<a id=__codelineno-7-18 name=__codelineno-7-18></a><span class=n>ts</span>     <span class=o>=</span> <span class=nb>int</span><span class=p>(</span><span class=n>time</span><span class=o>.</span><span class=n>time</span><span class=p>())</span>
+<a id=__codelineno-7-19 name=__codelineno-7-19></a><span class=n>router</span> <span class=o>=</span> <span class=s2>"R1"</span>
 <a id=__codelineno-7-20 name=__codelineno-7-20></a>
-<a id=__codelineno-7-21 name=__codelineno-7-21></a><span class=gh># Fill from parsed JMCP output (step 2 above).</span>
-<a id=__codelineno-7-22 name=__codelineno-7-22></a><span class=gh># Example of what real parsed values look like:</span>
-<a id=__codelineno-7-23 name=__codelineno-7-23></a><span class=gh>#   lsdb_data = {</span>
-<a id=__codelineno-7-24 name=__codelineno-7-24></a><span class=gh>#       "lsp_count": 6,</span>
-<a id=__codelineno-7-25 name=__codelineno-7-25></a><span class=gh>#       "lsps": ["vmx_nv7.00-00", "vmx_nv1.00-00", "vmx_nv2.00-00",</span>
-<a id=__codelineno-7-26 name=__codelineno-7-26></a><span class=gh>#                "vmx_nv3.00-00", "vmx_nv4.00-00", "vmx_nv5.00-00"],</span>
-<a id=__codelineno-7-27 name=__codelineno-7-27></a><span class=gh>#   }</span>
-<a id=__codelineno-7-28 name=__codelineno-7-28></a>lsdb_data = {"lsp_count": &lt;N&gt;, "lsps": ["&lt;lsp-id&gt;", ...]}
+<a id=__codelineno-7-21 name=__codelineno-7-21></a><span class=c1># Fill from parsed JMCP output (step 2 above).</span>
+<a id=__codelineno-7-22 name=__codelineno-7-22></a><span class=c1># Example of what real parsed values look like:</span>
+<a id=__codelineno-7-23 name=__codelineno-7-23></a><span class=c1>#   lsdb_data = {</span>
+<a id=__codelineno-7-24 name=__codelineno-7-24></a><span class=c1>#       "lsp_count": 6,</span>
+<a id=__codelineno-7-25 name=__codelineno-7-25></a><span class=c1>#       "lsps": ["vmx_nv7.00-00", "vmx_nv1.00-00", "vmx_nv2.00-00",</span>
+<a id=__codelineno-7-26 name=__codelineno-7-26></a><span class=c1>#                "vmx_nv3.00-00", "vmx_nv4.00-00", "vmx_nv5.00-00"],</span>
+<a id=__codelineno-7-27 name=__codelineno-7-27></a><span class=c1>#   }</span>
+<a id=__codelineno-7-28 name=__codelineno-7-28></a><span class=n>lsdb_data</span> <span class=o>=</span> <span class=p>{</span><span class=s2>"lsp_count"</span><span class=p>:</span> <span class=o>&lt;</span><span class=n>N</span><span class=o>&gt;</span><span class=p>,</span> <span class=s2>"lsps"</span><span class=p>:</span> <span class=p>[</span><span class=s2>"&lt;lsp-id&gt;"</span><span class=p>,</span> <span class=o>...</span><span class=p>]}</span>
 <a id=__codelineno-7-29 name=__codelineno-7-29></a>
-<a id=__codelineno-7-30 name=__codelineno-7-30></a>client.setex(
-<a id=__codelineno-7-31 name=__codelineno-7-31></a>    name=f"isis:database:{router}:{ts}",
-<a id=__codelineno-7-32 name=__codelineno-7-32></a>    time=604800,   # 7 days - for TTL sizing rules see "Configuring N and TTL Together"
-<a id=__codelineno-7-33 name=__codelineno-7-33></a>    value=json.dumps(lsdb_data),
-<a id=__codelineno-7-34 name=__codelineno-7-34></a>)
-<a id=__codelineno-7-35 name=__codelineno-7-35></a>client.hset("isis:routers:latest", router, ts)
-<a id=__codelineno-7-36 name=__codelineno-7-36></a><span class=gh># Register this run in the sorted-set run registry so Phase 3 can enumerate it</span>
-<a id=__codelineno-7-37 name=__codelineno-7-37></a>client.zadd("isis:phase0:runs", {str(ts): ts})
-<a id=__codelineno-7-38 name=__codelineno-7-38></a>client.expire("isis:phase0:runs", 604800 * 2)  # Keep run index longer than data
-<a id=__codelineno-7-39 name=__codelineno-7-39></a>print(f"Stored: isis:database:{router}:{ts}  (TTL 7 days)")
+<a id=__codelineno-7-30 name=__codelineno-7-30></a><span class=n>client</span><span class=o>.</span><span class=n>setex</span><span class=p>(</span>
+<a id=__codelineno-7-31 name=__codelineno-7-31></a>    <span class=n>name</span><span class=o>=</span><span class=sa>f</span><span class=s2>"isis:database:</span><span class=si>{</span><span class=n>router</span><span class=si>}</span><span class=s2>:</span><span class=si>{</span><span class=n>ts</span><span class=si>}</span><span class=s2>"</span><span class=p>,</span>
+<a id=__codelineno-7-32 name=__codelineno-7-32></a>    <span class=n>time</span><span class=o>=</span><span class=mi>604800</span><span class=p>,</span>   <span class=c1># 7 days - for TTL sizing rules see "Configuring N and TTL Together"</span>
+<a id=__codelineno-7-33 name=__codelineno-7-33></a>    <span class=n>value</span><span class=o>=</span><span class=n>json</span><span class=o>.</span><span class=n>dumps</span><span class=p>(</span><span class=n>lsdb_data</span><span class=p>),</span>
+<a id=__codelineno-7-34 name=__codelineno-7-34></a><span class=p>)</span>
+<a id=__codelineno-7-35 name=__codelineno-7-35></a><span class=n>client</span><span class=o>.</span><span class=n>hset</span><span class=p>(</span><span class=s2>"isis:routers:latest"</span><span class=p>,</span> <span class=n>router</span><span class=p>,</span> <span class=n>ts</span><span class=p>)</span>
+<a id=__codelineno-7-36 name=__codelineno-7-36></a><span class=c1># Register this run in the sorted-set run registry so Phase 3 can enumerate it</span>
+<a id=__codelineno-7-37 name=__codelineno-7-37></a><span class=n>client</span><span class=o>.</span><span class=n>zadd</span><span class=p>(</span><span class=s2>"isis:phase0:runs"</span><span class=p>,</span> <span class=p>{</span><span class=nb>str</span><span class=p>(</span><span class=n>ts</span><span class=p>):</span> <span class=n>ts</span><span class=p>})</span>
+<a id=__codelineno-7-38 name=__codelineno-7-38></a><span class=n>client</span><span class=o>.</span><span class=n>expire</span><span class=p>(</span><span class=s2>"isis:phase0:runs"</span><span class=p>,</span> <span class=mi>604800</span> <span class=o>*</span> <span class=mi>2</span><span class=p>)</span>  <span class=c1># Keep run index longer than data</span>
+<a id=__codelineno-7-39 name=__codelineno-7-39></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Stored: isis:database:</span><span class=si>{</span><span class=n>router</span><span class=si>}</span><span class=s2>:</span><span class=si>{</span><span class=n>ts</span><span class=si>}</span><span class=s2>  (TTL 7 days)"</span><span class=p>)</span>
 </code></pre></div></td></tr></table></div> <p>-</p> <h3 id=phase-1-read-back>Phase 1: Read Back<a class=headerlink href=#phase-1-read-back title="Permanent link">¶</a></h3> <p><strong>Procedure:</strong> Execute the Python snippet below to confirm the stored data is retrievable:</p> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-8-1> 1</a></span>
 <span class=normal><a href=#__codelineno-8-2> 2</a></span>
 <span class=normal><a href=#__codelineno-8-3> 3</a></span>
