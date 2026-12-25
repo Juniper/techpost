@@ -2,7 +2,7 @@
 
 **Karel Hendrych, Mark Barrett - 2026-12-18**
 
-![SRX4700 - Double IPSEC](./images/figure1.png)
+![SRX4700 - Double IPsec](./images/figure1.png)
 
 ## Abstract
 

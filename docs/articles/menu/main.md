@@ -21,12 +21,12 @@ hide:
 
   <div class="card-grid">
 
-            <a class="card" href="../../srx-ipsec-in-ipsec/article" data-date="2026-12-18" data-category="Security">
+                <a class="card" href="../../srx-ipsec-in-ipsec/article" data-date="2026-12-18" data-category="Security">
       <img src="../../srx-ipsec-in-ipsec/images/logo.png" class="card-icon" alt="SRX IPsec-in-IPsec">
       <div class="card-text">
         <div class="card-category">Security</div>
         <div class="card-title">SRX IPsec-in-IPsec</div>
-        <div class="card-description">SRX4700 - Double IPSEC</div>
+        <div class="card-description">SRX4700 - Double IPsec</div>
         <div class="card-subtitle">By Karel Hendrych, Mark Barrett</div>
       </div>
     </a>
